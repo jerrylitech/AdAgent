@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li's AdAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#principles" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Implementation" data-zh="实现">Implementation</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -201,35 +208,45 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Brief to feedback" data-zh="简报与反馈">Brief to feedback</h3>
           <p data-en="Briefs, assets, audiences, placements, performance feedback." data-zh="广告简报、素材、受众、版位与效果反馈。">Briefs, assets, audiences, placements, performance feedback.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODELS</div>
           <h3 data-en="Multimodal strategy" data-zh="多模态策略">Multimodal strategy</h3>
           <p data-en="Creative model, targeting model, policy and brand reasoner." data-zh="创意模型、定向模型、策略与品牌推理模型。">Creative model, targeting model, policy and brand reasoner.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAINING</div>
           <h3 data-en="Brand preference" data-zh="品牌偏好">Brand preference</h3>
           <p data-en="Brief-to-creative SFT and preference optimization." data-zh="简报到创意的 SFT 与偏好优化。">Brief-to-creative SFT and preference optimization.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFERENCE</div>
           <h3 data-en="Variants at speed" data-zh="快速生成变体">Variants at speed</h3>
           <p data-en="Copy generation, asset variants, scoring and allocation." data-zh="文案生成、素材变体、评分与分配。">Copy generation, asset variants, scoring and allocation.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="Launch controls" data-zh="投放控制">Launch controls</h3>
           <p data-en="Ad platforms, asset delivery, budget and approval tools." data-zh="广告平台、素材投放、预算与审批工具。">Ad platforms, asset delivery, budget and approval tools.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Commercial quality" data-zh="商业质量">Commercial quality</h3>
           <p data-en="Brand safety, lift, acquisition cost, constraint compliance." data-zh="品牌安全、投放提升、获客成本与约束遵循。">Brand safety, lift, acquisition cost, constraint compliance.</p>
+        </article>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Brand-safety red teaming" data-zh="品牌安全红队">Brand-safety red teaming</h3>
+          <p data-en="Red teams push misleading claims, prohibited categories and adversarial briefs; blue teams enforce claim verification and disclosure checks before launch." data-zh="红队试探误导宣称、禁投品类与对抗性简报；蓝队在投放前强制宣称核验与披露检查。">Red teams push misleading claims, prohibited categories and adversarial briefs; blue teams enforce claim verification and disclosure checks before launch.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
+          <h3 data-en="Spend and quality telemetry" data-zh="消耗与质量遥测">Spend and quality telemetry</h3>
+          <p data-en="Campaign quality dashboards, spend-anomaly alerts and creative-policy canaries keep rollout reversible." data-zh="活动质量看板、消耗异常告警与创意策略金丝雀，保证发布可回滚。">Campaign quality dashboards, spend-anomaly alerts and creative-policy canaries keep rollout reversible.</p>
         </article></div>
     </section>
   </main>
